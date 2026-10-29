@@ -1,0 +1,54 @@
+name: build-module
+
+on:
+  workflow_call:
+    inputs:
+      module:
+        required: true
+        type: string
+      platform:
+        required: true
+        type: string
+      runner:
+        required: true
+        type: string
+      # Space-separated conda platforms to cross-build; empty = native build.
+      target_platforms:
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  build:
+    name: build ${{ inputs.module }} (${{ inputs.platform }})
+    runs-on: ${{ inputs.runner }}
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: testenv
+          create-args: >-
+            conda-forge::rattler-build
+            conda-forge::rattler-index
+            conda-forge::pyyaml
+
+      - name: Build ${{ inputs.module }}
+        env:
+          TARGET_PLATFORMS: ${{ inputs.target_platforms }}
+        run: bash scripts/build_all.sh "${{ inputs.module }}"
+
+      # Channel metadata (repodata.json etc.) would collide between job
+      # only the packages are shipped; publish re-indexes the merged result.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ inputs.module }}-${{ inputs.platform }}
+          path: |
+            local-channel/**/*.conda
+            local-channel/**/*.tar.bz2
+          retention-days: 7
+          if-no-files-found: warn

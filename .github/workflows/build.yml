@@ -1,0 +1,131 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        shell: python
+        run: |
+          import json, os, subprocess
+          from fnmatch import fnmatch
+          from pathlib import Path
+
+          base = os.environ["PR_BASE"] if os.environ["EVENT"] == "pull_request" else os.environ["PUSH_BEFORE"]
+          if not base or set(base) == {"0"}:  # new branch / first push: build everything
+              changed = None
+          else:
+              r = subprocess.run(["git", "diff", "--name-only", base, "HEAD"],
+                                 capture_output=True, text=True)
+              if r.returncode != 0:  # base commit unavailable (e.g. force-push): build everything
+                  print(f"git diff failed, building everything: {r.stderr.strip()}")
+                  changed = None
+              else:
+                  changed = r.stdout.split()
+
+          modules = sorted(p.name for p in Path("modules").iterdir() if (p / "module.yml").is_file())
+
+          def change_paths(module):
+              return [
+                  f"modules/{module}/**/*",
+                  "scripts/**/*",
+                  ".github/workflows/build.yml",
+                  ".github/workflows/build-module.yml",
+              ]
+
+          def is_changed(module):
+              return changed is None or any(
+                  fnmatch(f, pat) for f in changed for pat in change_paths(module))
+
+          changed_modules = [m for m in modules if is_changed(m)]
+          print(changed_modules)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"changed={json.dumps(changed_modules)}\n")
+
+  # One job per module; each lists explicitly which platforms it builds on.
+  # di-timer is noarch and q-dot cross-compiles, so each needs only linux.
+  build-di-timer:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'di-timer')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: di-timer
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+
+  build-q-dot:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'q-dot')
+    strategy:
+      fail-fast: false
+      matrix:
+        # zig cross-compiles every platform's package from linux
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: q-dot
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+      target_platforms: linux-64 linux-aarch64 osx-64 osx-arm64 win-64
+
+  # Runs once all build jobs have finished (also when no module changed).
+  publish:
+    needs: [plan, build-di-timer, build-q-dot]
+    if: always() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: build-*
+          path: local-channel
+          merge-multiple: true
+
+      - name: List build artifacts
+        run: ls -lR local-channel/ || echo "no build artifacts (no module changed)"
+
+      - uses: mamba-org/setup-micromamba@v2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          environment-name: publishenv
+          create-args: >-
+            conda-forge::anaconda-client
+
+      - name: Upload to anaconda.org
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          ANACONDA_API_TOKEN: ${{ secrets.ANACONDA_TOKEN }}
+        run: |
+          mapfile -t pkgs < <(find local-channel -name '*.conda' 2>/dev/null)
+          if [ ${#pkgs[@]} -eq 0 ]; then
+            echo "no .conda packages to upload"
+            exit 0
+          fi
+          anaconda upload --user kx-community --skip-existing "${pkgs[@]}"

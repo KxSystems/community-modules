@@ -1,0 +1,6 @@
+# Recipes live in this repo (see modules/<name>/), but review still routes to
+# the module's own author — so a bump PR gets the right eyes even though the
+# recipe isn't in their repo. "/**" (not "/*") since recipes now nest one
+# level deeper, under modules/<name>/recipe/.
+modules/q-dot/**       @adotsch
+modules/di-timer/**    @DataIntellectTech

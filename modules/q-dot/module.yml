@@ -1,0 +1,36 @@
+name: q-dot
+description: >-
+  Andras Dotsch's native C modules for kdb-x, bundled as one package since they share a single Zig-based cross-platform build: bit (bitwise
+  operators), defer (deferred execution), flock (advisory locks), udp (UDP messaging), and selectk (k largest/smallest selection algorithm).
+homepage: https://github.com/adotsch/kdb-x
+namespace: dot   # dot.bit, dot.defer, dot.flock, dot.udp, dot.selectk
+
+source:
+  repo: https://github.com/adotsch/kdb-x
+  version: "tag-20260729"   # the real upstream tag name — build_all.sh checks
+                             # this out itself with plain git, so there's no
+                             # need to pin a separate SHA for rattler-build
+  path: .                 # whole repo — this recipe bundles all 5 modules
+
+license: MIT
+
+maintainers:
+  - github: adotsch
+
+platforms:
+  - linux
+  - linux-arm
+  - mac
+  - mac-arm
+  - windows
+
+build:
+  # Recipe lives in THIS repo by default (modules/q-dot/recipe/), submitted
+  # alongside module.yml — not in the source repo. Names a directory
+  # (recipe.yaml + its own build.sh), not a single file.
+  # To point at a recipe the upstream repo owns instead, use:
+  #   recipe: "upstream:<dir-in-source-checkout>"
+  recipe: recipe
+
+compatibility:
+  kdbx: ">=5.0.0"

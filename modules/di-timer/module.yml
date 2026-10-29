@@ -1,0 +1,31 @@
+name: di-timer
+description: >-
+  Stored timer functions for kdb-x — schedules and executes time-based jobs
+  with fixed-interval modes, job metadata tracking, and auto-disable on
+  failure/time/run limits.
+homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/timer
+namespace: di.timer
+
+source:
+  repo: https://github.com/DataIntellectTech/kdbx-modules
+  version: "21481adfb8fa29642499b8dc4ad07e8b98d09f5d"   # DI has no tags yet — pinned commit; re-pin to a tag once DI cuts one
+  path: di/timer
+
+license: MIT
+
+maintainers:
+  - github: DataIntellectTech
+
+platforms:
+  - linux
+  - linux-arm
+  - mac
+  - mac-arm
+  - windows
+
+build:
+  # No recipe upstream. recipe.yaml and build.sh written directly into this repo
+  recipe: recipe
+
+compatibility:
+  kdbx: ">=5.0.0"
