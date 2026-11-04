@@ -21,7 +21,6 @@ platforms:
   - linux-arm
   - mac
   - mac-arm
-  - windows
 
 build:
   # No recipe upstream. recipe.yaml and build.sh written directly into this repo

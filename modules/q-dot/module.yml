@@ -22,7 +22,6 @@ platforms:
   - linux-arm
   - mac
   - mac-arm
-  - windows
 
 build:
   # Recipe lives in THIS repo by default (modules/q-dot/recipe/), submitted
