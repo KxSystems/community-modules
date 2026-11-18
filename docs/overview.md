@@ -38,11 +38,16 @@ The type of information being captured includes:
 
 This is an important field. `source.version` becomes the conda package's version number and also equates to the exact git ref the build checks out in the source repo. More on this [here](version.md)
 
-5. Review and merge
+5. Build Instuction
+
+You need to add a build step to the file `.github/workflows/build.yml`. Look at existing entries for a template
+
+
+6. Review and merge
 
 A list of approvers (internal and external to KX) reviews PRs. `.github/CODEOWNERS` routes review of `modules/<name>/**` to that module's own maintainer (e.g. `@adotsch` for `modules/q-dot/**`).
 
-6. What happens after merge
+7. What happens after merge
 
 Once merged, the CI (github actions) builds and publishes the conda artifact to the KX community channel. Separately, your module's metadata also appears on the [KDB-X modules index page](https://developer.kx.com/products/kdb-x#modules) populated straight from module.yml. 
 
