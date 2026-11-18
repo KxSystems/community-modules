@@ -24,6 +24,7 @@ build:
 tests:
   - script:
       - test -f $PREFIX/lib/q/mod/di/analytics/init.q
+      - test -f $PREFIX/lib/q/mod/di/analytics/analytics.q
 
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/analytics
