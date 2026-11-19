@@ -150,8 +150,20 @@ jobs:
 
   # Runs once all build jobs have finished (also when no module changed).
   publish:
-    needs: [plan, build-di-timer, build-q-dot]
-    if: always() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    # Every build-* job must be listed here, otherwise publish won't wait for it.
+    needs:
+      - plan
+      - build-di-timer
+      - build-q-dot
+      - build-di-analytics
+      - build-di-asyncutil
+      - build-di-cache
+      - build-di-memstats
+    if: >-
+      always()
+      && needs.plan.result == 'success'
+      && !contains(needs.*.result, 'failure')
+      && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     defaults:
       run:
