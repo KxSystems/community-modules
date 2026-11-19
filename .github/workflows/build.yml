@@ -48,7 +48,6 @@ jobs:
               return [
                   f"modules/{module}/**/*",
                   "scripts/**/*",
-                  ".github/workflows/build.yml",
                   ".github/workflows/build-module.yml",
               ]
 
