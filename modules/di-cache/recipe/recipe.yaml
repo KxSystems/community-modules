@@ -1,0 +1,36 @@
+context:
+  version: ${{ env.get("MODULE_VERSION") }}
+
+package:
+  name: di-cache
+  version: ${{ version }}
+
+# build_all.sh clones module.yml's source.version into place with plain git
+# and copies this recipe dir alongside it before invoking rattler-build — this
+# resolves relative to that checkout.
+source:
+  path: ..
+  filter:
+    exclude:
+      - recipe/**
+
+build:
+  number: 0
+  noarch: generic
+  # No inline script: build.sh sits alongside this file instead. Keeping the
+  # actual build steps in a real script (not YAML) is what lets each module
+  # do something completely different here without the orchestrator caring.
+
+tests:
+  - script:
+      - test -f $PREFIX/lib/q/mod/di/cache/init.q
+      - test -f $PREFIX/lib/q/mod/di/cache/cache.q
+
+about:
+  homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/cache
+  license: MIT
+  summary: Caching utilities for kdb-x (di.cache)
+
+extra:
+  recipe-maintainers:
+    - DataIntellectTech

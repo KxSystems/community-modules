@@ -48,7 +48,6 @@ jobs:
               return [
                   f"modules/{module}/**/*",
                   "scripts/**/*",
-                  ".github/workflows/build.yml",
                   ".github/workflows/build-module.yml",
               ]
 
@@ -62,7 +61,7 @@ jobs:
               f.write(f"changed={json.dumps(changed_modules)}\n")
 
   # One job per module; each lists explicitly which platforms it builds on.
-  # di-timer is noarch and q-dot cross-compiles, so each needs only linux.
+  # di-* is noarch and q-dot cross-compiles, so each needs only linux.
   build-di-timer:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.changed), 'di-timer')
@@ -93,10 +92,78 @@ jobs:
       runner: ${{ matrix.runner }}
       target_platforms: linux-64 linux-aarch64 osx-64 osx-arm64 win-64
 
+  build-di-analytics:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'di-analytics')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: di-analytics
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+
+  build-di-asyncutil:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'di-asyncutil')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: di-asyncutil
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+
+  build-di-cache:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'di-cache')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: di-cache
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+
+  build-di-memstats:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.changed), 'di-memstats')
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {platform: linux, runner: ubuntu-latest}
+    uses: ./.github/workflows/build-module.yml
+    with:
+      module: di-memstats
+      platform: ${{ matrix.platform }}
+      runner: ${{ matrix.runner }}
+
   # Runs once all build jobs have finished (also when no module changed).
   publish:
-    needs: [plan, build-di-timer, build-q-dot]
-    if: always() && needs.plan.result == 'success' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    # Every build-* job must be listed here, otherwise publish won't wait for it.
+    needs:
+      - plan
+      - build-di-timer
+      - build-q-dot
+      - build-di-analytics
+      - build-di-asyncutil
+      - build-di-cache
+      - build-di-memstats
+    if: >-
+      always()
+      && needs.plan.result == 'success'
+      && !contains(needs.*.result, 'failure')
+      && !contains(needs.*.result, 'cancelled')
     runs-on: ubuntu-latest
     defaults:
       run:

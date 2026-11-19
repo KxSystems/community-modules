@@ -1,0 +1,28 @@
+name: di-cache
+description: >-
+  Caching utilities for kdb-x: cache query results in memory with configurable per-item and total size limits.
+homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/cache
+namespace: di.cache
+
+source:
+  repo: https://github.com/DataIntellectTech/kdbx-modules
+  version: "489726d0f2027fa8af9efd0baf2c77a809dad728"   # DI has no tags yet — pinned commit; last commit touching di/cache. Re-pin to a tag once DI cuts one
+  path: di/cache
+
+license: MIT
+
+maintainers:
+  - github: DataIntellectTech
+
+platforms:
+  - linux
+  - linux-arm
+  - mac
+  - mac-arm
+
+build:
+  # No recipe upstream. recipe.yaml and build.sh written directly into this repo
+  recipe: recipe
+
+compatibility:
+  kdbx: ">=5.0.0"
