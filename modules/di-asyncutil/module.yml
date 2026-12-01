@@ -1,6 +1,6 @@
 name: di-asyncutil
 description: >-
-  Asynchronous communication utilities for kdb-x: deferred synchronous and asynchronous postback requests sent over one or many handles via async broadcast.
+  Asynchronous communication utilities for KDB-X: deferred synchronous and asynchronous postback requests sent over one or many handles via async broadcast.
 homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/asyncutil
 namespace: di.asyncutil
 

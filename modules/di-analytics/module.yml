@@ -1,6 +1,6 @@
 name: di-analytics
 description: >-
-  A set of analytical utilities designed to streamline and make common data manipulation operations more efficient in kdb-x.
+  A set of analytical utilities designed to streamline and make common data manipulation operations more efficient in KDB-X.
 homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/analytics
 namespace: di.analytics
 

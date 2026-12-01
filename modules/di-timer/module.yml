@@ -1,6 +1,6 @@
 name: di-timer
 description: >-
-  Stored timer functions for kdb-x — schedules and executes time-based jobs
+  Stored timer functions for KDB-X — schedules and executes time-based jobs
   with fixed-interval modes, job metadata tracking, and auto-disable on
   failure/time/run limits.
 homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/timer

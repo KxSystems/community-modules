@@ -29,7 +29,7 @@ tests:
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/memstats
   license: MIT
-  summary: Memory statistics utilities for kdb-x (di.memstats)
+  summary: Memory statistics utilities for KDB-X (di.memstats)
 
 extra:
   recipe-maintainers:

@@ -1,6 +1,6 @@
 name: di-memstats
 description: >-
-  Memory statistics utilities for kdb-x: object size and memory usage inspection for all objects or selected variables.
+  Memory statistics utilities for KDB-X, object size and memory usage inspection for all objects or selected variables.
 homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/memstats
 namespace: di.memstats
 
