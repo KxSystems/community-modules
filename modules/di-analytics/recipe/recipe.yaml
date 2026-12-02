@@ -29,7 +29,7 @@ tests:
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/analytics
   license: MIT
-  summary: A set of analytical utilities designed to streamline and make common data manipulation operations more efficient in kdb-x. (di.analytics)
+  summary: A set of analytical utilities designed to streamline and make common data manipulation operations more efficient in KDB-X. (di.analytics)
 
 extra:
   recipe-maintainers:

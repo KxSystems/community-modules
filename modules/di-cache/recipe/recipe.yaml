@@ -29,7 +29,7 @@ tests:
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/cache
   license: MIT
-  summary: Caching utilities for kdb-x (di.cache)
+  summary: Caching utilities for KDB-X (di.cache)
 
 extra:
   recipe-maintainers:

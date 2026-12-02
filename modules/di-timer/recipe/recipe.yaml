@@ -28,7 +28,7 @@ tests:
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/timer
   license: MIT
-  summary: Stored timer functions for kdb-x (di.timer)
+  summary: Stored timer functions for KDB-X (di.timer)
 
 extra:
   recipe-maintainers:

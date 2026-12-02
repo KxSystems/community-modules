@@ -1,6 +1,6 @@
 name: q-dot
 description: >-
-  Andras Dotsch's native C modules for kdb-x, bundled as one package since they share a single Zig-based cross-platform build: bit (bitwise
+  Andras Dotsch's native C modules for KDB-X, bundled as one package since they share a single Zig-based cross-platform build: bit (bitwise
   operators), defer (deferred execution), flock (advisory locks), udp (UDP messaging), and selectk (k largest/smallest selection algorithm).
 homepage: https://github.com/adotsch/kdb-x
 namespace: dot   # dot.bit, dot.defer, dot.flock, dot.udp, dot.selectk

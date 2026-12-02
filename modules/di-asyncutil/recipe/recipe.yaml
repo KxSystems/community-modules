@@ -29,7 +29,7 @@ tests:
 about:
   homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/asyncutil
   license: MIT
-  summary: Asynchronous communication utilities for kdb-x (di.asyncutil)
+  summary: Asynchronous communication utilities for KDB-X (di.asyncutil)
 
 extra:
   recipe-maintainers:

@@ -1,6 +1,6 @@
 name: di-cache
 description: >-
-  Caching utilities for kdb-x: cache query results in memory with configurable per-item and total size limits.
+  Caching utilities for KDB-X: cache query results in memory with configurable per-item and total size limits.
 homepage: https://github.com/DataIntellectTech/kdbx-modules/tree/main/di/cache
 namespace: di.cache
 
