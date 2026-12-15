@@ -20,5 +20,6 @@ You retain ownership of the source code and continue to develop and maintain the
 
 - [Browse KDB-X modules](https://developer.kx.com/products/kdb-x#modules)
 - [Learn how community modules work and how to contribute](docs/overview.md)
+- [Read the contributors guide](CONTRIBUTORS.md)
 - [Start a new module with the KDB-X module template](https://github.com/KxSystems/module-template)
 - [Learn about qmamba](https://github.com/KxSystems/qmamba)
